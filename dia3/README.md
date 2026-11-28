@@ -13,10 +13,10 @@ Alguns exemplos da utilização de contadores:
 
 ## Como rodar
 
-Para rodar a aplicação utilize o comando:
+Para rodar a aplicação, a partir da raiz do repositório, utilize o comando:
 
 ```sh
-python app.py
+uv run python dia3/app.py
 ```
 
 Para acessar a rota principal:
@@ -38,14 +38,14 @@ Ao acessar a raiz `/` ou `lançar_dado`, a aplicação incrementa um contador qu
 Contadores, como o nome diz, servem para contabilizar alguma coisa. Através do comando abaixo podemos ver o número de chamadas que a nossa aplicação obteve, através de uma métrica chamada `api.chamadas`.
 
 ```sh
- python app.py | jq '.resource_metrics[].scope_metrics[].metrics[] | select(.name == "api.chamadas") | {chamadas: .data.data_points[].value}'
+ uv run python dia3/app.py | jq '.resource_metrics[].scope_metrics[].metrics[] | select(.name == "api.chamadas") | {chamadas: .data.data_points[].value}'
 ```
 
 Assim como no dia 2, a aplicação também define uma métrica personalizada que conta o número de lançamentos de dados por valor.
 Esta contagem será agregada através da utilização de atributos. Será necessário chamar a rota `/lançar_dado` algumas vezes para gerar dados suficientes.
 
 ```sh
-python app.py | jq '.resource_metrics[].scope_metrics[].metrics[] | select(.name == "dado.rolagens") | .data.data_points[] | {rolagem: .attributes."dado.valor", vezes: .value}'
+uv run python dia3/app.py | jq '.resource_metrics[].scope_metrics[].metrics[] | select(.name == "dado.rolagens") | .data.data_points[] | {rolagem: .attributes."dado.valor", vezes: .value}'
 ```
 
 Cuidado ao utilizar atributos, pois pode gerar uma alta cardinalidade de métricas, ou seja, muitas combinações de atributos que podem impactar a performance do sistema de monitoramento.

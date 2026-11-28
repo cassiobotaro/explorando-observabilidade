@@ -14,10 +14,10 @@ Alguns exemplos da utilização de Contadores UpDown:
 
 ## Como rodar
 
-Para rodar a aplicação utilize o comando:
+Para rodar a aplicação, a partir da raiz do repositório, utilize o comando:
 
 ```sh
-python app.py
+uv run python dia4/app.py
 ```
 
 Para lançar 5 requisições sem aguardar seu retorno utilize o comando:
@@ -33,7 +33,7 @@ Como o endpoint é lento, será possível observar as requisições ativas no mo
 Para filtrar a saída e observar o valor da métrica atualizando a medida que requisições são executadas, utilizamos o comando abaixo:
 
 ```sh
-python app.py | jq '.resource_metrics[].scope_metrics[].metrics[] | select(.name == "http.servidor.requisicoes_ativas") | .data.data_points[] | {atributos: .attributes, valor: .value}'
+uv run python dia4/app.py | jq '.resource_metrics[].scope_metrics[].metrics[] | select(.name == "http.servidor.requisicoes_ativas") | .data.data_points[] | {atributos: .attributes, valor: .value}'
 ```
 
 Assim como no [dia 3](../dia3/) utilizamos contadores, mas dessa vez com a diferença de que podemos ter valores negativos e seu valor pode ser decrementado durante a execução do sistema.

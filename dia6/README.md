@@ -23,10 +23,10 @@ Os callbacks dos contadores observáveis são invocados automaticamente pelo met
 
 ## Como rodar
 
-Para rodar a aplicação utilize o comando:
+Para rodar a aplicação, a partir da raiz do repositório, utilize o comando:
 
 ```sh
-python app.py
+uv run python dia6/app.py
 ```
 
 Como a métrica que olharemos é o uptime (tempo de atividade), nenhuma requisição será necessária.
@@ -36,5 +36,5 @@ Como a métrica que olharemos é o uptime (tempo de atividade), nenhuma requisi�
 Para filtrar a saída e observar os valores incrementados do tempo que a aplicação está rodando:
 
 ```sh
-python app.py | jq '.resource_metrics[].scope_metrics[].metrics[] | select(.name == "app.atividade.tempo") | .data.data_points[] | {"Tempo de Atividade(s)": .value}'
+uv run python dia6/app.py | jq '.resource_metrics[].scope_metrics[].metrics[] | select(.name == "app.atividade.tempo") | .data.data_points[] | {"Tempo de Atividade(s)": .value}'
 ```

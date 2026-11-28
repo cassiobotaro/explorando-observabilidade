@@ -1,4 +1,5 @@
 from collections import deque
+from itertools import count
 
 import uvicorn
 from fastapi import FastAPI
@@ -11,6 +12,10 @@ from opentelemetry.sdk.metrics.export import (
 
 # Fila de tarefas simulada
 fila_tarefas = deque()
+
+# Gera os ids das tarefas. O tamanho da fila não serve como id: ele diminui a cada
+# tarefa processada, então a próxima tarefa repetiria um id já utilizado
+gerador_ids_tarefa = count(1)
 
 # De quanto em quanto tempo as métricas serão exportadas
 INTERVALO_EXPORTACAO_MS = 10_000  # 10s
@@ -67,7 +72,7 @@ app = FastAPI()
 @app.get("/adicionar_tarefa")
 def adicionar_tarefa():
     # Adiciona uma nova tarefa à fila
-    tarefa_id = len(fila_tarefas) + 1
+    tarefa_id = next(gerador_ids_tarefa)
     fila_tarefas.append(f"tarefa-{tarefa_id}")
     return {
         "mensagem": f"Tarefa {tarefa_id} adicionada",

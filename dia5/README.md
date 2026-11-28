@@ -12,10 +12,10 @@ Alguns exemplos da utilização de Histogramas:
 
 ## Como rodar
 
-Para rodar a aplicação utilize o comando:
+Para rodar a aplicação, a partir da raiz do repositório, utilize o comando:
 
 ```sh
-python app.py
+uv run python dia5/app.py
 ```
 
 Para acessar o servidor:
@@ -31,7 +31,7 @@ A resposta levará entre 0.5 a 6.5 segundos.
 Para filtrar a saída e observar os valores gravados distribuídos em diferentes baldes(buckets) utilizamos o comando abaixo:
 
 ```sh
-python app.py | jq '.resource_metrics[].scope_metrics[].metrics[] | select(.name == "tarefa.duracao") | .data.data_points[] | { limites_buckets: .explicit_bounds, contagens: .bucket_counts }'
+uv run python dia5/app.py | jq '.resource_metrics[].scope_metrics[].metrics[] | select(.name == "tarefa.duracao") | .data.data_points[] | { limites_buckets: .explicit_bounds, contagens: .bucket_counts }'
 ```
 
 Os limites(explicit_bounds) de cada balde(bucket_counts) do histograma são incrementados conforme mais registros são adicionados à distribuição.

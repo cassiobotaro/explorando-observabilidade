@@ -60,12 +60,16 @@ async def middleware_de_requisições_ativas(request, call_next):
     contador_requisições_ativas.add(
         1, attributes={"endpoint": request.url.path, "metodo": request.method}
     )
-    # a requisição é processada
-    resposta = await call_next(request)
-    # ao finalizar a requisição, decrementa o contador de requisições ativas
-    contador_requisições_ativas.add(
-        -1, attributes={"endpoint": request.url.path, "metodo": request.method}
-    )
+    try:
+        # a requisição é processada
+        resposta = await call_next(request)
+    finally:
+        # ao finalizar a requisição, decrementa o contador de requisições ativas.
+        # O finally garante o decremento mesmo quando o processamento lança uma exceção;
+        # sem ele a requisição continuaria contada como ativa para sempre
+        contador_requisições_ativas.add(
+            -1, attributes={"endpoint": request.url.path, "metodo": request.method}
+        )
     # por fim, retorna a resposta
     return resposta
 

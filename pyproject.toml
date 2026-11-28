@@ -1,7 +1,7 @@
 [project]
 name = "explorando-observabilidade"
 version = "0.1.0"
-description = "Add your description here"
+description = "Explorando e tomando notas sobre o mundo de observabilidade com Open Telemetry."
 readme = "README.md"
 requires-python = ">=3.14"
 dependencies = [

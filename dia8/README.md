@@ -27,10 +27,10 @@ Os callbacks são invocados periodicamente pelo metric reader, permitindo coleta
 
 ## Como rodar
 
-Para rodar a aplicação utilize o comando:
+Para rodar a aplicação, a partir da raiz do repositório, utilize o comando:
 
 ```sh
-python app.py
+uv run python dia8/app.py
 ```
 
 A aplicação irá coletar métricas do sistema automaticamente. Para gerar carga e observar mudanças nas métricas:
@@ -56,19 +56,19 @@ curl localhost:8080/criar_threads
 Para filtrar a saída e observar o uso de CPU:
 
 ```sh
-python app.py | jq '.resource_metrics[].scope_metrics[].metrics[] | select(.name == "processo.cpu.uso") | .data.data_points[] | {"Uso de CPU (%)": .value}'
+uv run python dia8/app.py | jq '.resource_metrics[].scope_metrics[].metrics[] | select(.name == "processo.cpu.uso") | .data.data_points[] | {"Uso de CPU (%)": .value}'
 ```
 
 Para observar o uso de memória:
 
 ```sh
-python app.py | jq '.resource_metrics[].scope_metrics[].metrics[] | select(.name == "processo.memoria.uso") | .data.data_points[] | {"Memória (MB)": .value}'
+uv run python dia8/app.py | jq '.resource_metrics[].scope_metrics[].metrics[] | select(.name == "processo.memoria.uso") | .data.data_points[] | {"Memória (MB)": .value}'
 ```
 
 Para observar o número de threads:
 
 ```sh
-python app.py | jq '.resource_metrics[].scope_metrics[].metrics[] | select(.name == "processo.threads.contagem") | .data.data_points[] | {"Threads": .value}'
+uv run python dia8/app.py | jq '.resource_metrics[].scope_metrics[].metrics[] | select(.name == "processo.threads.contagem") | .data.data_points[] | {"Threads": .value}'
 ```
 
 Observe que estes valores representam snapshots instantâneos do estado do sistema - cada leitura é independente e representa o estado atual, não valores acumulados ao longo do tempo.

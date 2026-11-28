@@ -6,10 +6,10 @@ Diferente do dia 1 que utilizava apenas métricas padrões da sdk `opentelemetry
 
 ## Como rodar
 
-Para rodar a aplicação utilize o comando:
+Para rodar a aplicação, a partir da raiz do repositório, utilize o comando:
 
 ```sh
-python app.py
+uv run python dia2/app.py
 ```
 
 Para acessar a rota de lançamentos de dados:
@@ -25,5 +25,5 @@ A métrica personalizada `dado.rolagens` quantifica o número de rolagens(lança
 Através do comando abaixo, filtramos a saída para ficar mais legível o valor e o número de vezes que foi rolado.
 
 ```sh
-python app.py | jq '.resource_metrics[].scope_metrics[].metrics[] | select(.name == "dado.rolagens") | .data.data_points[] | {rolagem: .attributes."dado.valor", vezes: .value}'
+uv run python dia2/app.py | jq '.resource_metrics[].scope_metrics[].metrics[] | select(.name == "dado.rolagens") | .data.data_points[] | {rolagem: .attributes."dado.valor", vezes: .value}'
 ```

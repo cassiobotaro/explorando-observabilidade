@@ -18,10 +18,10 @@ Os callbacks dos contadores UpDown observáveis são invocados automaticamente p
 
 ## Como rodar
 
-Para rodar a aplicação utilize o comando:
+Para rodar a aplicação, a partir da raiz do repositório, utilize o comando:
 
 ```sh
-python app.py
+uv run python dia7/app.py
 ```
 
 Para adicionar tarefas à fila:
@@ -41,7 +41,7 @@ curl localhost:8080/processar_tarefa
 Para filtrar a saída e observar o tamanho atual da fila de tarefas:
 
 ```sh
-python app.py | jq '.resource_metrics[].scope_metrics[].metrics[] | select(.name == "fila.tarefas.pendentes") | .data.data_points[] | {"Tarefas Pendentes": .value}'
+uv run python dia7/app.py | jq '.resource_metrics[].scope_metrics[].metrics[] | select(.name == "fila.tarefas.pendentes") | .data.data_points[] | {"Tarefas Pendentes": .value}'
 ```
 
 Observe que o valor é atualizado periodicamente sem necessidade de instrumentação manual em cada operação da fila. O callback consulta o tamanho real da fila a cada intervalo de exportação.

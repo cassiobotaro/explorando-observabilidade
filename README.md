@@ -15,6 +15,7 @@
 |   9 | [Rastros - Trace simples](./dia9/)                          |
 |  10 | [Rastros - Trace mais complexo](./dia10/)                   |
 |  11 | [Logs - Ponte com o logging](./dia11/)                      |
+|  12 | [Logs - Correlação com rastros](./dia12/)                   |
 
 Extras:
 - Recomendo assistir a [playlist](https://www.youtube.com/playlist?list=PLOQgLBuj2-3IL2SzHv1CHaBBHJEvHZE0m) sobre Observabilidade e Open Telemetry do [@dunossauro](https://github.com/dunossauro).

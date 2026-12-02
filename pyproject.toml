@@ -9,6 +9,8 @@ dependencies = [
     "opentelemetry-api>=1.44.0",
     "opentelemetry-instrumentation-fastapi>=0.63b1",
     "opentelemetry-instrumentation-logging>=0.66b2",
+    "opentelemetry-instrumentation-structlog>=0.66b2",
     "opentelemetry-sdk>=1.43.0",
     "psutil>=6.1.0",
+    "structlog>=26.1.0",
 ]

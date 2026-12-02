@@ -14,6 +14,7 @@
 |   8 | [Métricas - Gauges Observáveis (Async)](./dia8/)            |
 |   9 | [Rastros - Trace simples](./dia9/)                          |
 |  10 | [Rastros - Trace mais complexo](./dia10/)                   |
+|  11 | [Logs - Ponte com o logging](./dia11/)                      |
 
 Extras:
 - Recomendo assistir a [playlist](https://www.youtube.com/playlist?list=PLOQgLBuj2-3IL2SzHv1CHaBBHJEvHZE0m) sobre Observabilidade e Open Telemetry do [@dunossauro](https://github.com/dunossauro).
@@ -82,7 +83,6 @@ Para mais informações sobre o uv, consulte:
 ## Ideias futuras
 
 - Visões de métricas
-- Como lidar com logs mesmo que sdk ainda não tenha ponte?
 - Exportar métrica para alguma ferramenta / collector
 - Exportar trace para alguma ferramenta / collector
 - Exportar logs para alguma ferramenta / collector

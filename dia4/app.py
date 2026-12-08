@@ -50,8 +50,10 @@ contador_requisições_ativas = metrificador.create_up_down_counter(
 )
 
 
-# Inicia uma aplicação web
-app = FastAPI()
+# Inicia uma aplicação web. O FastAPI emite por conta própria trechos, métricas e logs
+# para os fornecedores globais do OpenTelemetry; o parâmetro telemetry desliga os três,
+# e a saída fica só com a telemetria que este arquivo cria.
+app = FastAPI(telemetry={"tracing": False, "metrics": False, "logs": False})
 
 
 @app.middleware("http")

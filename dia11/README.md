@@ -21,8 +21,8 @@ Nesta aplicação, a rota `/lançar_dado` recebe o parâmetro `lados`, que vale 
 
 Dois detalhes da versão atual do OpenTelemetry para Python aparecem nos imports:
 
-- Os módulos de logs têm um sublinhado no nome (`opentelemetry._logs` e `opentelemetry.sdk._logs`), porque o sinal de logs ainda não é estável em Python.
-- O pacote `opentelemetry-sdk` também tem uma classe `LoggingHandler`. Essa classe está depreciada e emite um aviso que indica a classe do pacote `opentelemetry-instrumentation-logging`.
+- Os módulos de logs se chamam `opentelemetry.logs` e `opentelemetry.sdk.logs` desde a versão 1.46.0. Os nomes antigos, com sublinhado (`opentelemetry._logs` e `opentelemetry.sdk._logs`), estão depreciados e emitem um aviso que indica os nomes novos.
+- O `LoggingHandler` vem do pacote `opentelemetry-instrumentation-logging`. O pacote `opentelemetry-sdk` tinha uma classe com o mesmo nome, que a versão 1.46.0 removeu.
 
 ## Como rodar
 

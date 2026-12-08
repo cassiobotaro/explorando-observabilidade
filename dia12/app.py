@@ -4,10 +4,10 @@ from random import randint
 import uvicorn
 from fastapi import FastAPI
 from fastapi.responses import JSONResponse
-from opentelemetry import _logs, trace
+from opentelemetry import logs, trace
 from opentelemetry.instrumentation.logging.handler import LoggingHandler
-from opentelemetry.sdk._logs import LoggerProvider
-from opentelemetry.sdk._logs.export import (
+from opentelemetry.sdk.logs import LoggerProvider
+from opentelemetry.sdk.logs.export import (
     ConsoleLogRecordExporter,
     SimpleLogRecordProcessor,
 )
@@ -47,7 +47,7 @@ fornecedor_registradores.add_log_record_processor(
 )
 
 # registra o fornecedor de registradores criado como o global
-_logs.set_logger_provider(fornecedor_registradores)
+logs.set_logger_provider(fornecedor_registradores)
 
 # A ponte converte cada registro do módulo logging em um registro de log do OpenTelemetry.
 # Nenhuma linha deste arquivo liga a ponte ao fornecedor de rastreadores: ao converter
@@ -62,8 +62,10 @@ registrador = logging.getLogger("lançardado")
 registrador.setLevel(logging.DEBUG)
 registrador.addHandler(ponte)
 
-# Inicia uma aplicação web
-app = FastAPI()
+# Inicia uma aplicação web. O FastAPI emite por conta própria trechos, métricas e logs
+# para os fornecedores globais do OpenTelemetry; o parâmetro telemetry desliga os três,
+# e a saída fica só com a telemetria que este arquivo cria.
+app = FastAPI(telemetry={"tracing": False, "metrics": False, "logs": False})
 
 
 def rolar_dado(lados):

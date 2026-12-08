@@ -4,10 +4,10 @@ import structlog
 import uvicorn
 from fastapi import FastAPI
 from fastapi.responses import JSONResponse
-from opentelemetry import _logs, trace
+from opentelemetry import logs, trace
 from opentelemetry.instrumentation.structlog import StructlogProcessor
-from opentelemetry.sdk._logs import LoggerProvider
-from opentelemetry.sdk._logs.export import (
+from opentelemetry.sdk.logs import LoggerProvider
+from opentelemetry.sdk.logs.export import (
     ConsoleLogRecordExporter,
     SimpleLogRecordProcessor,
 )
@@ -48,7 +48,7 @@ fornecedor_registradores.add_log_record_processor(
 )
 
 # registra o fornecedor de registradores criado como o global
-_logs.set_logger_provider(fornecedor_registradores)
+logs.set_logger_provider(fornecedor_registradores)
 
 # O structlog monta cada log como um dicionário: o texto fica na chave "event", e cada
 # argumento nomeado da chamada vira outra chave. O dicionário passa pelos processadores
@@ -76,8 +76,10 @@ structlog.configure(
 
 registrador = structlog.get_logger()
 
-# Inicia uma aplicação web
-app = FastAPI()
+# Inicia uma aplicação web. O FastAPI emite por conta própria trechos, métricas e logs
+# para os fornecedores globais do OpenTelemetry; o parâmetro telemetry desliga os três,
+# e a saída fica só com a telemetria que este arquivo cria.
+app = FastAPI(telemetry={"tracing": False, "metrics": False, "logs": False})
 
 
 def rolar_dado(lados):

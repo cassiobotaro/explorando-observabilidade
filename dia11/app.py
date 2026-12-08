@@ -4,13 +4,10 @@ from random import randint
 import uvicorn
 from fastapi import FastAPI
 from fastapi.responses import JSONResponse
-
-# Os módulos de logs do OpenTelemetry têm um sublinhado no nome (_logs) porque,
-# em Python, o sinal de logs ainda não é estável: nomes e assinaturas podem mudar.
-from opentelemetry import _logs
+from opentelemetry import logs
 from opentelemetry.instrumentation.logging.handler import LoggingHandler
-from opentelemetry.sdk._logs import LoggerProvider
-from opentelemetry.sdk._logs.export import (
+from opentelemetry.sdk.logs import LoggerProvider
+from opentelemetry.sdk.logs.export import (
     ConsoleLogRecordExporter,
     SimpleLogRecordProcessor,
 )
@@ -44,7 +41,7 @@ fornecedor_registradores = LoggerProvider(resource=recurso)
 fornecedor_registradores.add_log_record_processor(processador_logs)
 
 # registra o fornecedor de registradores criado como o global
-_logs.set_logger_provider(fornecedor_registradores)
+logs.set_logger_provider(fornecedor_registradores)
 
 # A ponte é um handler do módulo logging: recebe cada registro do logging, converte o registro
 # para o modelo de log do OpenTelemetry e o entrega ao fornecedor de registradores.
@@ -64,8 +61,10 @@ registrador.setLevel(logging.DEBUG)
 # exportaria os logs das bibliotecas, como os do uvicorn.
 registrador.addHandler(ponte)
 
-# Inicia uma aplicação web
-app = FastAPI()
+# Inicia uma aplicação web. O FastAPI emite por conta própria trechos, métricas e logs
+# para os fornecedores globais do OpenTelemetry; o parâmetro telemetry desliga os três,
+# e a saída fica só com a telemetria que este arquivo cria.
+app = FastAPI(telemetry={"tracing": False, "metrics": False, "logs": False})
 
 
 def rolar_dado(lados):

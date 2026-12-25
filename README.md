@@ -108,3 +108,6 @@ Depois:
 - Tracetest
 - logfire
 - [OTel Weaver](https://opentelemetry.io/blog/2025/otel-weaver/)
+- [Grafana](https://grafana.com/oss/grafana/) como painel único para métricas, logs e rastros
+- [OBI (OpenTelemetry eBPF Instrumentation)](https://opentelemetry.io/docs/zero-code/obi/): instrumentação via eBPF, sem mexer no código
+- [SigNoz](https://signoz.io/) como solução integrada, para comparar

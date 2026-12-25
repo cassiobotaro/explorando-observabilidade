@@ -84,17 +84,29 @@ Para mais informações sobre o uv, consulte:
 
 ## Ideias futuras
 
-- Visões de métricas
-- Exportar métrica para alguma ferramenta / collector
-- Exportar trace para alguma ferramenta / collector
-- Exportar logs para alguma ferramenta / collector
-- TelemetryGen e coletor otel
-- Sampling
-- Processors do coletor otel
-- Instrumentção manual / automática
-- Tracetest
-- logfire
-- rastros de banco de dados
-- rastros de clientes http
-- https://opentelemetry.io/blog/2025/otel-weaver/
+Próximos dias, nesta ordem:
 
+- Métricas - Visões (Views): renomear métricas, filtrar atributos e mudar os buckets de um histograma
+- Rastros - Sampling (`TraceIdRatioBased` e `ParentBased`)
+- Resource: `service.name` e atributos de ambiente
+- Baggage: propagar dados de negócio junto com o contexto
+- Coletor otel com Docker e exportação OTLP de métricas, rastros e logs
+- Processors do coletor otel, com carga gerada pelo TelemetryGen
+- Visualizar com o coletor otel enviando para:
+  - [Prometheus](https://prometheus.io/) para métricas
+  - [Jaeger](https://www.jaegertracing.io/) para rastros
+- Visualizar no ecossistema Victoria, com os dados chegando pelo coletor otel via OTLP:
+  - [VictoriaMetrics](https://docs.victoriametrics.com/) para métricas
+  - [VictoriaLogs](https://docs.victoriametrics.com/victorialogs/) para logs
+  - [VictoriaTraces](https://docs.victoriametrics.com/victoriatraces/) para rastros
+- Rastros distribuídos: clientes HTTP (`httpx`) e propagação de contexto entre serviços
+- Rastros de banco de dados
+- Instrumentação automática (zero-code) com `opentelemetry-instrument`
+
+Depois:
+
+- logfire
+- [Grafana](https://grafana.com/oss/grafana/) como painel único para métricas, logs e rastros
+- [OBI (OpenTelemetry eBPF Instrumentation)](https://opentelemetry.io/docs/zero-code/obi/): instrumentação via eBPF, sem mexer no código
+- [SigNoz](https://signoz.io/) como solução integrada, para comparar
+- Profiles: o sinal de profiling contínuo do OpenTelemetry, visualizado no [Pyroscope](https://github.com/grafana/pyroscope)

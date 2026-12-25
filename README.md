@@ -92,6 +92,9 @@ Próximos dias, nesta ordem:
 - Baggage: propagar dados de negócio junto com o contexto
 - Coletor otel com Docker e exportação OTLP de métricas, rastros e logs
 - Processors do coletor otel, com carga gerada pelo TelemetryGen
+- Visualizar com o coletor otel enviando para:
+  - [Prometheus](https://prometheus.io/) para métricas
+  - [Jaeger](https://www.jaegertracing.io/) para rastros
 - Visualizar no ecossistema Victoria, com os dados chegando pelo coletor otel via OTLP:
   - [VictoriaMetrics](https://docs.victoriametrics.com/) para métricas
   - [VictoriaLogs](https://docs.victoriametrics.com/victorialogs/) para logs
